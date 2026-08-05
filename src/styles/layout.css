@@ -1,0 +1,241 @@
+.app-shell {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  isolation: isolate;
+}
+
+.app-main,
+.site-footer,
+.site-header {
+  position: relative;
+  z-index: 1;
+}
+
+.site-header {
+  border-bottom: var(--border-width) solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.navbar,
+.site-footer,
+.app-main {
+  width: min(100%, var(--page-width));
+  margin-inline: auto;
+}
+
+.navbar {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 28px;
+}
+
+.brand-lockup,
+.nav-actions,
+.nav-links {
+  display: flex;
+  align-items: center;
+}
+
+.brand-lockup {
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: var(--border-width) solid var(--color-border);
+  background: var(--color-yellow);
+  box-shadow: 3px 3px 0 var(--color-border);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.85rem;
+  font-weight: 900;
+  overflow: hidden;
+}
+
+.brand-mark__logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brand-name {
+  font-size: 1.35rem;
+  font-weight: 950;
+  letter-spacing: -0.05em;
+}
+
+.nav-actions {
+  gap: 18px;
+}
+
+.nav-links {
+  gap: 4px;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  font-weight: 800;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav-link.is-active {
+  border-bottom-color: var(--color-border);
+}
+
+.nav-link:disabled {
+  color: var(--color-text);
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.sound-toggle {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  box-shadow: 3px 3px 0 var(--color-border);
+  font-size: 0.86rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.sound-toggle.is-on {
+  background: var(--color-purple);
+}
+
+.sound-indicator {
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sound-toggle:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--color-border);
+}
+
+.app-main {
+  flex: 1;
+  padding: 44px 28px 56px;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  gap: 34px;
+  align-items: start;
+}
+
+.output-column {
+  display: grid;
+  min-width: 0;
+  gap: 18px;
+}
+
+.output-column > .result-heading-row {
+  margin-top: 6px;
+}
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 28px 28px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.version-label {
+  padding: 3px 8px;
+  border: 2px solid var(--color-border);
+  background: var(--color-yellow);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding-inline: 20px;
+  }
+
+  .nav-actions {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+  }
+
+  .app-main {
+    padding: 32px 20px 44px;
+  }
+
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .navbar {
+    gap: 10px;
+    padding: 10px 16px 14px;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+  }
+
+  .nav-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .nav-link {
+    min-height: 40px;
+    padding-inline: 8px;
+    font-size: 0.82rem;
+  }
+
+  .sound-toggle {
+    min-height: 40px;
+    padding-inline: 10px;
+    font-size: 0.78rem;
+  }
+
+  .app-main {
+    padding: 24px 16px 36px;
+  }
+
+  .home-grid {
+    gap: 24px;
+  }
+
+  .site-footer {
+    align-items: flex-start;
+    padding: 18px 16px 24px;
+  }
+}

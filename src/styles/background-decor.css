@@ -1,0 +1,95 @@
+.background-decor {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.background-decor__item {
+  position: absolute;
+  top: var(--decor-top);
+  left: var(--decor-left);
+  width: var(--decor-size);
+  height: var(--decor-size);
+  color: var(--color-border);
+  opacity: 0.68;
+  transform: translate(-50%, -50%) rotate(var(--decor-rotation));
+}
+
+.background-decor__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(2px 2px 0 var(--color-border));
+}
+
+.doodle-frame {
+  fill: var(--decor-fill, var(--color-surface));
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.doodle-mark {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.doodle-mark text {
+  fill: currentColor;
+  stroke: none;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: -0.08em;
+}
+
+.background-decor__item--pink {
+  --decor-fill: var(--color-pink);
+}
+
+.background-decor__item--purple {
+  --decor-fill: var(--color-purple);
+}
+
+.background-decor__item--blue {
+  --decor-fill: var(--color-light-blue);
+}
+
+.background-decor__item--orange {
+  --decor-fill: var(--color-orange);
+}
+
+.background-decor__item--yellow {
+  --decor-fill: var(--color-yellow);
+}
+
+.background-decor__item--mint {
+  --decor-fill: var(--color-mint);
+}
+
+@media (max-width: 900px) {
+  .background-decor__item.is-desktop-only {
+    display: none;
+  }
+
+  .background-decor__item {
+    opacity: 0.58;
+  }
+}
+
+@media (max-width: 580px) {
+  .background-decor__item.is-mobile-hidden {
+    display: none;
+  }
+
+  .background-decor__item {
+    opacity: 0.48;
+  }
+}

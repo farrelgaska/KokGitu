@@ -1,0 +1,20 @@
+:root {
+  --color-background: #fff7df;
+  --color-surface: #ffffff;
+  --color-text: #111111;
+  --color-primary: #ffd84d;
+  --color-accent: #246bfd;
+  --color-yellow: #ffd84d;
+  --color-blue: #246bfd;
+  --color-mint: #8fe3c4;
+  --color-light-blue: #b9dcff;
+  --color-pink: #ff9fc7;
+  --color-orange: #ff9f43;
+  --color-purple: #b99cff;
+  --color-border: #111111;
+
+  --border-width: 3px;
+  --border-radius: 12px;
+  --shadow-offset: 6px;
+  --page-width: 1280px;
+}

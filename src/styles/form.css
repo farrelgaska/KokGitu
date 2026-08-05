@@ -1,0 +1,229 @@
+.input-panel {
+  position: relative;
+  min-width: 0;
+  padding: 24px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius);
+  background: var(--color-yellow);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--color-border);
+}
+
+.eyebrow-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.status-dot::before {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-mint);
+  content: '';
+}
+
+.hero-copy {
+  margin-bottom: 26px;
+}
+
+.hero-kicker {
+  font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+  font-weight: 950;
+}
+
+.hero-copy h1 {
+  max-width: 9ch;
+  font-size: clamp(2.5rem, 5vw, 4.7rem);
+  font-weight: 950;
+  letter-spacing: -0.07em;
+  line-height: 0.9;
+}
+
+.hero-subtitle {
+  max-width: 46ch;
+  margin-top: 18px;
+  font-size: 0.98rem;
+  font-weight: 650;
+}
+
+.error-form,
+.error-form fieldset,
+.field-group {
+  display: grid;
+  gap: 10px;
+}
+
+.error-form {
+  gap: 18px;
+}
+
+.error-form > fieldset {
+  gap: 18px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field-group label,
+.mode-selector legend {
+  font-size: 0.78rem;
+  font-weight: 950;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.field-group textarea,
+.field-group input {
+  width: 100%;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  box-shadow: 4px 4px 0 var(--color-border);
+}
+
+.field-group textarea {
+  min-height: 154px;
+  resize: vertical;
+  padding: 14px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.field-group input {
+  min-height: 50px;
+  padding: 10px 14px;
+}
+
+.field-group textarea:focus,
+.field-group input:focus {
+  background: #fffdf7;
+}
+
+.field-group textarea[aria-invalid='true'] {
+  border-color: #8b1b00;
+  background: #fff0e9;
+}
+
+.field-error {
+  padding: 8px 10px;
+  border: 2px solid var(--color-border);
+  background: var(--color-orange);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.mode-selector {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.mode-selector legend {
+  margin-bottom: 10px;
+}
+
+.mode-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mode-button {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  box-shadow: 3px 3px 0 var(--color-border);
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.mode-button.is-selected {
+  background: var(--color-purple);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--color-border);
+}
+
+.mode-check {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.analyze-button,
+.copy-button {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 9px;
+  box-shadow: 5px 5px 0 var(--color-border);
+  font-weight: 950;
+}
+
+.analyze-button {
+  width: 100%;
+  padding: 11px 17px;
+  background: var(--color-blue);
+  color: var(--color-surface);
+  font-size: 1rem;
+}
+
+.analyze-button:not(:disabled):active,
+.copy-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--color-border);
+}
+
+.analyze-button:disabled {
+  background: #779bea;
+  color: var(--color-surface);
+  opacity: 0.85;
+}
+
+.loading-helper {
+  min-height: 21px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+@media (max-width: 580px) {
+  .input-panel {
+    padding: 18px;
+    box-shadow: 4px 4px 0 var(--color-border);
+  }
+
+  .mode-options {
+    grid-template-columns: 1fr;
+  }
+
+  .mode-button {
+    justify-content: flex-start;
+    padding-inline: 14px;
+  }
+}
